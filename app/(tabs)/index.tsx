@@ -1,98 +1,111 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import React from 'react';
+import { View, Text, ScrollView, StyleSheet } from 'react-native';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
-
-export default function HomeScreen() {
+export default function Index() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
+      <View style={styles.hero}>
+        <Text style={styles.heroTitle}>Organizador</Text>
+        <Text style={styles.heroSubtitle}>Pessoal</Text>
+        <Text style={styles.heroDescription}>
+          Simples. Elegante. Eficiente.
+        </Text>
+      </View>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      <View style={styles.featuresSection}>
+        <Text style={styles.sectionTitle}>Funcionalidades</Text>
+        
+        <View style={styles.featureCard}>
+          <Text style={styles.featureNumber}>01</Text>
+          <Text style={styles.featureTitle}>Lista de Tarefas</Text>
+          <Text style={styles.featureDescription}>
+            Organize suas atividades diárias de forma simples e prática
+          </Text>
+        </View>
+
+        <View style={styles.featureCard}>
+          <Text style={styles.featureNumber}>02</Text>
+          <Text style={styles.featureTitle}>Lista de Compras</Text>
+          <Text style={styles.featureDescription}>
+            Gerencie suas compras e nunca esqueça nada
+          </Text>
+        </View>
+      </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
+  container: {
+    flex: 1,
+    backgroundColor: '#faf8f5',
+  },
+  hero: {
+    paddingTop: 60,
+    paddingHorizontal: 30,
+    paddingBottom: 50,
     alignItems: 'center',
-    gap: 8,
   },
-  stepContainer: {
-    gap: 8,
+  heroTitle: {
+    fontSize: 42,
+    fontWeight: '300',
+    color: '#3d3329',
+    letterSpacing: 3,
+  },
+  heroSubtitle: {
+    fontSize: 42,
+    fontWeight: 'bold',
+    color: '#3d3329',
+    marginBottom: 15,
+    letterSpacing: 3,
+  },
+  heroDescription: {
+    fontSize: 16,
+    color: '#8a7f72',
+    textAlign: 'center',
+    letterSpacing: 1.5,
+  },
+  featuresSection: {
+    paddingHorizontal: 20,
+    marginBottom: 40,
+  },
+  sectionTitle: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#3d3329',
+    marginBottom: 20,
+    letterSpacing: 1,
+  },
+  featureCard: {
+    backgroundColor: '#fff',
+    borderRadius: 16,
+    padding: 30,
+    marginBottom: 15,
+    borderWidth: 2,
+    borderColor: '#e8dfd2',
+    shadowColor: '#c9b699',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 3,
+  },
+  featureNumber: {
+    fontSize: 12,
+    color: '#c9b699',
+    marginBottom: 10,
+    letterSpacing: 2,
+    fontWeight: 'bold',
+  },
+  featureTitle: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#3d3329',
     marginBottom: 8,
+    letterSpacing: 0.5,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  featureDescription: {
+    fontSize: 14,
+    color: '#8a7f72',
+    lineHeight: 20,
   },
 });
